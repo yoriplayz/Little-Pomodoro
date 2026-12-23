@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Pomodoro</title>
+</head>
+<body>
+    <header>
+        <h1>Little Pomodoro Alpha</h1>
+        <p>Your little productivity timer</p>
+    </header>
+
+    <hr>
+
+    <main>
+        <section>
+            <h2>Digital Clock</h2>
+            <h1 id="clock">
+                <script>
+                    function updateClock(){
+                        document.getElementById('clock').textContent = new Date().toLocaleTimeString();
+                    }
+                    updateClock();
+                    setInterval(updateClock, 1000);
+                </script>
+            </h1>
+        </section>
+        <section>
+            <h2>Stopwatch</h2>
+            <h1 id="stopwatch">00:00:00</h1>
+            <button onclick="start()">Start</button>
+            <button onclick="stop()">Stop</button>
+            <button onclick="reset()">Reset</button>
+
+            <script>
+                updateClock();
+                setInterval(updateClock, 1000);
+
+                let seconds = 0;
+                let timer = null;
+
+                function formatTime(sec){
+                    const hrs = String(Math.floor(sec / 3600)).padStart(2, '0');
+                    const mins = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+                    const secs = String(sec % 60).padStart(2, '0');
+                    return `${hrs}:${mins}:${secs}`;
+                }
+
+                function start(){
+                    if (timer) return;
+                    timer = setInterval(() => {
+                        seconds++;
+                        document.getElementById('stopwatch').textContent = formatTime(seconds);
+                    }, 1000);
+
+                }
+                function stop(){
+                    clearInterval(timer);
+                    timer = null;
+
+                function reset(){
+                    stop();
+                    seconds = 0;
+                    document.getElementById('stopwatch').textContent = formatTime(seconds);
+                }
+
+                }
+            </script>
+        </section>
+    </main>
+</body>
+</html>
